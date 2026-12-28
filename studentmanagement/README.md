@@ -41,22 +41,25 @@ Students can view their own details, while faculty can manage and view student r
 
 ## Project Structure
 
-
+```text
 studentmanagement/
-├── src/main/java/
-│   └── com.example.studentmanagement/
-│       ├── config/
-│       ├── controller/
-│       ├── entity/
-│       ├── repository/
-│       └── service/
-│
-├── src/main/resources/
-│   ├── templates/
-│   └── application.properties
-│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/example/studentmanagement/
+│   │   │       ├── config/
+│   │   │       ├── controller/
+│   │   │       ├── entity/
+│   │   │       ├── repository/
+│   │   │       └── service/
+│   │   └── resources/
+│   │       ├── templates/
+│   │       └── application.properties
+├── screenshots/
 ├── pom.xml
 └── README.md
+```
+
 
 
 ## Database
