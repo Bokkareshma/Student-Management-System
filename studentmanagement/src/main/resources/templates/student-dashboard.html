@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Student Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+        }
+
+        header {
+            background: #263b63;
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 650px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            color: #263b63;
+        }
+
+        .detail {
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .detail strong {
+            display: inline-block;
+            width: 150px;
+            color: #333;
+        }
+
+        button {
+            background: #e74c3c;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2 style="color:white;">Student Dashboard</h2>
+
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+        <button type="submit">Logout</button>
+    </form>
+</header>
+
+<div class="container">
+
+    <h2>My Student Details</h2>
+
+    <div class="detail">
+        <strong>Roll Number:</strong>
+        <span th:text="${student.rollNo}"></span>
+    </div>
+
+    <div class="detail">
+        <strong>Name:</strong>
+        <span th:text="${student.name}"></span>
+    </div>
+
+    <div class="detail">
+        <strong>Email:</strong>
+        <span th:text="${student.email}"></span>
+    </div>
+
+    <div class="detail">
+        <strong>Department:</strong>
+        <span th:text="${student.department}"></span>
+    </div>
+
+    <div class="detail">
+        <strong>Age:</strong>
+        <span th:text="${student.age}"></span>
+    </div>
+
+</div>
+
+</body>
+</html>

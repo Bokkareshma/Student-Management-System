@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Edit Student</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            width: 400px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #263b63;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 11px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #198754;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit Student</h2>
+
+    <form th:action="@{/faculty/update/{id}(id=${student.id})}"
+          th:object="${student}"
+          method="post">
+
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+
+        <input type="text"
+               th:field="*{rollNo}"
+               placeholder="Enter Roll Number"
+               required>
+
+        <input type="text"
+               th:field="*{name}"
+               placeholder="Enter Student Name"
+               required>
+
+        <input type="email"
+               th:field="*{email}"
+               placeholder="Enter Email"
+               required>
+
+        <select th:field="*{department}" required>
+            <option value="">Select Department</option>
+            <option value="CSE">CSE</option>
+            <option value="ECE">ECE</option>
+            <option value="AI &amp; ML">AI &amp; ML</option>
+            <option value="EEE">EEE</option>
+            <option value="MECH">MECH</option>
+        </select>
+
+        <input type="number"
+               th:field="*{age}"
+               placeholder="Enter Age"
+               min="1"
+               required>
+
+        <button type="submit">Update Student</button>
+
+    </form>
+
+    <a th:href="@{/faculty/dashboard}">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

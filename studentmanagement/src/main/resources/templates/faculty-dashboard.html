@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Faculty Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            margin: 0;
+        }
+
+        header {
+            background: #263b63;
+            color: white;
+            padding: 20px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .container {
+            width: 92%;
+            margin: 30px auto;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .count {
+            font-size: 28px;
+            color: #263b63;
+            font-weight: bold;
+        }
+
+        input, select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin: 5px;
+        }
+
+        button, .add-btn {
+            padding: 10px 15px;
+            background: #263b63;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .logout {
+            background: #e74c3c;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 15px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #263b63;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f5f7fa;
+        }
+
+        .edit {
+            background: #198754;
+            color: white;
+            padding: 6px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .delete {
+            background: #dc3545;
+            color: white;
+            padding: 6px 10px;
+            border: none;
+            border-radius: 4px;
+        }
+
+        .inline-form {
+            display: inline;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Faculty Dashboard</h2>
+
+    <form th:action="@{/logout}" method="post">
+        <input type="hidden"
+               th:name="${_csrf.parameterName}"
+               th:value="${_csrf.token}">
+        <button class="logout" type="submit">Logout</button>
+    </form>
+</header>
+
+<div class="container">
+
+    <!-- Total Students -->
+    <div class="card">
+        <h3>Total Students</h3>
+        <div class="count" th:text="${totalStudents}">0</div>
+    </div>
+
+    <!-- Search -->
+    <div class="card">
+        <h3>Search Student</h3>
+
+        <form th:action="@{/faculty/search}" method="get">
+
+    <input type="text"
+           name="keyword"
+           placeholder="Search by name or roll number"
+           th:value="${keyword}">
+
+    <button type="submit">Search</button>
+
+</form>
+        <a th:href="@{/faculty/dashboard}">Show All Students</a>
+    </div>
+
+    <!-- Department Filter -->
+    <div class="card">
+        <h3>Filter by Department</h3>
+
+        <form th:action="@{/faculty/filter}" method="get">
+
+    <select name="department">
+
+        <option value="">Select Department</option>
+
+        <option value="CSE">CSE</option>
+        <option value="ECE">ECE</option>
+        <option value="AI & ML">AI & ML</option>
+        <option value="EEE">EEE</option>
+        <option value="MECH">MECH</option>
+
+    </select>
+
+    <button type="submit">Filter</button>
+
+</form>
+    </div>
+
+    <!-- Add Student -->
+    <div class="card">
+        <a th:href="@{/faculty/add}" class="add-btn">
+            + Add Student
+        </a>
+    </div>
+
+    <!-- Student Details -->
+    <div class="card">
+
+        <h3>All Student Details</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Roll Number</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Age</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="student : ${students}">
+
+                    <td th:text="${student.id}"></td>
+                    <td th:text="${student.rollNo}"></td>
+                    <td th:text="${student.name}"></td>
+                    <td th:text="${student.email}"></td>
+                    <td th:text="${student.department}"></td>
+                    <td th:text="${student.age}"></td>
+
+                    <td>
+                        <a th:href="@{/faculty/edit/{id}(id=${student.id})}"
+                           class="edit">Edit</a>
+
+                        <form class="inline-form"
+                              th:action="@{/faculty/delete/{id}(id=${student.id})}"
+                              method="post">
+
+                            <input type="hidden"
+                                   th:name="${_csrf.parameterName}"
+                                   th:value="${_csrf.token}">
+
+                            <button type="submit" class="delete">
+                                Delete
+                            </button>
+
+                        </form>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(students)}">
+                    <td colspan="7" style="text-align:center;">
+                        No students found.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
