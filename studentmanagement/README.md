@@ -41,7 +41,7 @@ Students can view their own details, while faculty can manage and view student r
 
 ## Project Structure
 
-```text
+
 studentmanagement/
 ├── src/main/java/
 │   └── com.example.studentmanagement/
@@ -57,7 +57,7 @@ studentmanagement/
 │
 ├── pom.xml
 └── README.md
-```
+
 
 ## Database
 
@@ -99,3 +99,20 @@ Developed as a BTech academic project.
 - Attendance management.
 - Student performance reports.
 - Export student details to Excel or PDF.
+
+## Screenshots
+
+### Login Page
+![Login Page](screenshots/login.png)
+
+### Student Registration
+![Student Registration](screenshots/register.png)
+
+### Student Dashboard
+![Student Dashboard](screenshots/studentdashboard.png)
+
+### Faculty Dashboard
+![Faculty Dashboard](screenshots/facultydashboard.png/facultydashboardd.png)
+
+### Add Student
+![Add Student](screenshots/addstudent.png)
